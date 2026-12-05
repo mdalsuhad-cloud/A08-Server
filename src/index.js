@@ -24,10 +24,35 @@ app.use(
 
 app.use(express.json());
 
+// Database connection
+let dbPromise;
+
+app.use(async (req, res, next) => {
+  try {
+    if (!dbPromise) {
+      dbPromise = connectDB().catch((error) => {
+        dbPromise = null;
+        throw error;
+      });
+    }
+
+    await dbPromise;
+    next();
+  } catch (error) {
+    console.error("Database connection failed:", error);
+    res.status(500).json({
+      success: false,
+      message: "Database connection failed",
+    });
+  }
+});
+
+// Home route
 app.get("/", (req, res) => {
   res.send("TogetherWe API is running!");
 });
 
+// Health check
 app.get("/api/health", (req, res) => {
   res.json({
     success: true,
@@ -44,17 +69,12 @@ app.use("/api/joined", joinedRoutes);
 // Frontend compatibility route
 app.use("/api/my-events", joinedRoutes);
 
-async function startServer() {
-  try {
-    await connectDB();
-
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-    });
-  } catch (error) {
-    console.error("Server startup failed:", error);
-    process.exit(1);
-  }
+// Local development only
+if (process.env.NODE_ENV !== "production") {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
 }
 
-startServer();
+// Vercel export
+export default app;

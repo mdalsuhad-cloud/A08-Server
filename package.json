@@ -1,13 +1,19 @@
+
 {
   "name": "a08-server",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "TogetherWe - Community Social Service Events API",
+  "main": "src/index.js",
   "scripts": {
-  "start": "node ./src/index.js",
-  "dev": "nodemon ./src/index.js"
-},
-  "keywords": [],
+    "start": "node ./src/index.js",
+    "dev": "nodemon ./src/index.js"
+  },
+  "keywords": [
+    "togetherwe",
+    "community",
+    "social-service",
+    "events"
+  ],
   "author": "",
   "license": "ISC",
   "type": "module",
